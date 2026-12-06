@@ -60,7 +60,16 @@
     <h3>Total Unpaid: ₹{{ total_unpaid }}</h3>
     <h3>Monthly Budget: ₹{{ budget }}</h3>
     <h3>Remaining: ₹{{ remaining }}</h3>
-
+    <h3>Category Breakdown</h3>
+    {% if category_totals %}
+    <ul>
+        {% for cat, amt in category_totals.items() %}
+        <li><strong>{{ cat.title() }}:</strong> ₹{{ amt }}</li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No expenses yet.</p>
+    {% endif %}
     <form action="/budget" method="POST">
         <input type="number" name="budget" placeholder="Set Monthly Budget" min="1" required>
         <button type="submit">Save Budget</button>

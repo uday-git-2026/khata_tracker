@@ -51,7 +51,11 @@ def home():
     total_unpaid = sum(entry["amount"] for _, entry in filtered if entry.get("status") == "unpaid")
     budget = load_budget()
     remaining = budget - total
-    return render_template("index.html", entries=filtered, total=total, total_unpaid=total_unpaid, selected_month=selected_month, budget=budget, remaining=remaining  )
+    category_totals = {}
+    for _, entry in filtered:
+        cat = entry.get("category", "uncategorized")
+        category_totals[cat] = category_totals.get(cat, 0) + entry["amount"]
+    return render_template("index.html", entries=filtered, total=total, total_unpaid=total_unpaid, selected_month=selected_month, budget=budget, remaining=remaining, category_totals=category_totals )
     
 @app.route("/paid/<int:index>", methods=["POST"])
 def mark_paid(index):
