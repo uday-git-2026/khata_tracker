@@ -25,7 +25,10 @@
             <option value="unpaid" {% if entry.status=="unpaid" %}selected{% endif %}>Unpaid</option>
             <option value="paid" {% if entry.status=="paid" %}selected{% endif %}>Paid</option>
         </select>
-
+        <select name="person">
+            <option value="Me" {% if entry.get("person", "Me" )=="Me" %}selected{% endif %}>Me</option>
+            <option value="Family" {% if entry.get("person", "Me" )=="Family" %}selected{% endif %}>Family</option>
+        </select>
         <input type="date" name="date" value="{{ entry.date }}" required>
         <button type="submit">Save Changes</button>
         <a href="/">Cancel</a>

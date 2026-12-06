@@ -27,7 +27,10 @@
             <option value="unpaid">Unpaid</option>
             <option value="paid">Paid</option>
         </select>
-
+        <select name="person">
+            <option value="Me">Me</option>
+            <option value="Family">Family</option>
+        </select>
         <input type="date" name="date" required>
         <button type="submit">Add Entry</button>
     </form>
@@ -43,6 +46,11 @@
             <option value="transport" {% if selected_category=="transport" %}selected{% endif %}>Transport</option>
             <option value="other" {% if selected_category=="other" %}selected{% endif %}>Other</option>
         </select>
+        <select name="person">
+            <option value="">All (Me + Family)</option>
+            <option value="Me" {% if selected_person=="Me" %}selected{% endif %}>Me</option>
+            <option value="Family" {% if selected_person=="Family" %}selected{% endif %}>Family</option>
+        </select>
         <button type="submit">Filter</button>
         <a href="/">Show All</a>
     </form>
@@ -51,7 +59,8 @@
     <ul>
         {% for i, entry in entries %}
         <li>
-            {{ entry.date }} | {{ entry.shop }} | {{ entry.item }} - ₹{{ entry.amount }} ({{ entry.category }} - {{
+            [{{ entry.get("person", "Me") }}] | {{ entry.date }} | {{ entry.shop }} | {{ entry.item }} - ₹{{
+            entry.amount }} ({{ entry.category }} - {{
             entry.status }})
 
             {% if entry.status == "unpaid" %}
@@ -59,7 +68,7 @@
                 <button type="submit">Mark Paid</button>
             </form>
             {% endif %}
-             <a href="/edit/{{ i }}">Edit</a>
+            <a href="/edit/{{ i }}">Edit</a>
             <form action="/delete/{{ i }}" method="POST" style="display:inline;">
                 <button type="submit">Delete</button>
             </form>
@@ -82,6 +91,10 @@
     <p>No expenses yet.</p>
     {% endif %}
     <form action="/budget" method="POST">
+        <select name="person">
+            <option value="Me">Me</option>
+            <option value="Family">Family</option>
+        </select>
         <input type="number" name="budget" placeholder="Set Monthly Budget" min="1" required>
         <button type="submit">Save Budget</button>
     </form>
