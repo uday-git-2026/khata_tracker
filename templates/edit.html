@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Edit Entry - Khata Tracker</title>
+</head>
+
+<body>
+    <h1>Edit Entry</h1>
+    <form method="POST">
+        <input type="text" name="shop" value="{{ entry.shop }}" required>
+        <input type="text" name="item" value="{{ entry.item }}" required>
+        <input type="number" name="amount" value="{{ entry.amount }}" min="1" required>
+
+        <select name="category">
+            <option value="groceries" {% if entry.category=="groceries" %}selected{% endif %}>Groceries & Food</option>
+            <option value="rent" {% if entry.category=="rent" %}selected{% endif %}>Rent</option>
+            <option value="bills" {% if entry.category=="bills" %}selected{% endif %}>Bills & Utilities</option>
+            <option value="transport" {% if entry.category=="transport" %}selected{% endif %}>Transport</option>
+            <option value="personal" {% if entry.category=="personal" %}selected{% endif %}>Personal / Fitness</option>
+            <option value="wasted" {% if entry.category=="wasted" %}selected{% endif %}>Wasted / Impulse</option>
+        </select>
+
+        <select name="status">
+            <option value="unpaid" {% if entry.status=="unpaid" %}selected{% endif %}>Unpaid</option>
+            <option value="paid" {% if entry.status=="paid" %}selected{% endif %}>Paid</option>
+        </select>
+
+        <input type="date" name="date" value="{{ entry.date }}" required>
+        <button type="submit">Save Changes</button>
+        <a href="/">Cancel</a>
+    </form>
+</body>
+
+</html>

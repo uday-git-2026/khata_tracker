@@ -31,11 +31,22 @@
         <input type="date" name="date" required>
         <button type="submit">Add Entry</button>
     </form>
-    <form method="GET">
+    <form method="GET" action="/">
         <input type="month" name="month" value="{{ selected_month }}">
+        <input type="number" name="year" placeholder="Year (e.g. 2026)" value="{{ selected_year }}" min="2000"
+            max="2100">
+        <select name="category">
+            <option value="">All Categories</option>
+            <option value="groceries" {% if selected_category=="groceries" %}selected{% endif %}>Groceries & Food
+            </option>
+            <option value="rent" {% if selected_category=="rent" %}selected{% endif %}>Rent & Bills</option>
+            <option value="transport" {% if selected_category=="transport" %}selected{% endif %}>Transport</option>
+            <option value="other" {% if selected_category=="other" %}selected{% endif %}>Other</option>
+        </select>
         <button type="submit">Filter</button>
         <a href="/">Show All</a>
     </form>
+
     <h2>Entries</h2>
     <ul>
         {% for i, entry in entries %}
@@ -48,7 +59,7 @@
                 <button type="submit">Mark Paid</button>
             </form>
             {% endif %}
-
+             <a href="/edit/{{ i }}">Edit</a>
             <form action="/delete/{{ i }}" method="POST" style="display:inline;">
                 <button type="submit">Delete</button>
             </form>
