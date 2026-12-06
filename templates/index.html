@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Khata Tracker</title>
+</head>
+
+<body>
+    <h1>Khata Tracker</h1>
+    <p>Welcome to your web-based Khata!</p>
+
+    <form method="POST">
+        <input type="text" name="shop" placeholder="Shop or person name" required>
+        <input type="text" name="item" placeholder="Item bought" required>
+        <input type="number" name="amount" placeholder="Amount" min="1" required>
+
+        <select name="category">
+            <option value="groceries">Groceries & Food</option>
+            <option value="rent">Rent</option>
+            <option value="bills">Bills & Utilities</option>
+            <option value="transport">Transport</option>
+            <option value="personal">Personal / Fitness</option>
+            <option value="wasted">Wasted / Impulse</option>
+        </select>
+
+        <select name="status">
+            <option value="unpaid">Unpaid</option>
+            <option value="paid">Paid</option>
+        </select>
+
+        <input type="date" name="date" required>
+        <button type="submit">Add Entry</button>
+    </form>
+    <form method="GET">
+        <input type="month" name="month" value="{{ selected_month }}">
+        <button type="submit">Filter</button>
+        <a href="/">Show All</a>
+    </form>
+    <h2>Entries</h2>
+    <ul>
+        {% for i, entry in entries %}
+        <li>
+            {{ entry.date }} | {{ entry.shop }} | {{ entry.item }} - ₹{{ entry.amount }} ({{ entry.category }} - {{
+            entry.status }})
+
+            {% if entry.status == "unpaid" %}
+            <form action="/paid/{{ i }}" method="POST" style="display:inline;">
+                <button type="submit">Mark Paid</button>
+            </form>
+            {% endif %}
+
+            <form action="/delete/{{ i }}" method="POST" style="display:inline;">
+                <button type="submit">Delete</button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <h3>Total Spent: ₹{{ total }}</h3>
+    <h3>Total Unpaid: ₹{{ total_unpaid }}</h3>
+    <h3>Monthly Budget: ₹{{ budget }}</h3>
+    <h3>Remaining: ₹{{ remaining }}</h3>
+
+    <form action="/budget" method="POST">
+        <input type="number" name="budget" placeholder="Set Monthly Budget" min="1" required>
+        <button type="submit">Save Budget</button>
+    </form>
+</body>
+
+</html>
